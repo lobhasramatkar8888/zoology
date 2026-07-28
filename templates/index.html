@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Animal Cell Prototype - NCERT Class 11</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <!-- Top Left UI (Title Header + Control Buttons) -->
+    <div id="ui-container">
+        <!-- Visible Title Block -->
+        <div id="page-title">
+            <h1>Animal Cell Prototype</h1>
+            <span class="subtitle">Labelled Structure</span>
+        </div>
+
+        <div class="button-group">
+            <button id="btn-toggle-rotation" class="ui-btn">
+                <span class="icon">⏸</span>
+                <span id="label-rotation">Pause Rotation</span>
+            </button>
+            <button id="btn-toggle-labels" class="ui-btn">
+                <span class="icon">🏷️</span>
+                <span id="label-visibility">Hide Labels</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Inspector Overlay Card (Hidden until an organelle is clicked) -->
+    <div id="organelle-card" class="hidden">
+        <button id="close-btn">&times;</button>
+        <div id="organelle-tag">Animal Cell Prototype</div>
+        <h2 id="organelle-title">Organelle Name</h2>
+        <p id="organelle-desc">Click on any structure to inspect its functional role according to NCERT Class 11 Biology.</p>
+    </div>
+
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
